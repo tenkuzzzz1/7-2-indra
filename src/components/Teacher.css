@@ -1,0 +1,298 @@
+.teacher {
+  position: relative;
+}
+
+.teacher::before {
+  /* faint editorial pull-quote rule */
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 1px;
+  height: 60px;
+  background: var(--rule);
+  transform: translateX(-50%);
+}
+
+.teacher__inner {
+  display: grid;
+  grid-template-columns: 0.85fr 1fr;
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: center;
+}
+
+/* ============ portrait column ============ */
+.teacher__portrait {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.teacher__frame {
+  position: relative;
+  background: var(--paper-light);
+  padding: 1.1rem 1.1rem 1.6rem;
+  border-radius: 4px;
+  width: min(100%, 380px);
+  transform: rotate(-2.5deg);
+  transition: transform 0.6s var(--ease);
+  box-shadow:
+    0 1px 1px rgba(0, 0, 0, 0.04),
+    0 16px 36px -16px rgba(31, 24, 18, 0.3),
+    0 36px 64px -28px rgba(31, 24, 18, 0.22);
+}
+
+.teacher__frame:hover {
+  transform: rotate(-1deg) translateY(-6px);
+}
+
+.teacher__photo {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  background: var(--paper-deep);
+  overflow: hidden;
+  border-radius: 2px;
+  position: relative;
+}
+
+.teacher__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: contrast(0.95) saturate(0.92) sepia(0.08);
+  transition: transform 1.2s var(--ease);
+}
+
+.teacher__frame:hover .teacher__photo img {
+  transform: scale(1.05);
+}
+
+.teacher__stamp {
+  position: absolute;
+  bottom: -28px;
+  right: -28px;
+  width: 116px;
+  height: 116px;
+  border-radius: 50%;
+  background: transparent;
+  border: 2px solid var(--terracotta-deep);
+  color: var(--terracotta-deep);
+  display: grid;
+  place-items: center;
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 0.95rem;
+  line-height: 1.1;
+  text-align: center;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transform: rotate(-14deg);
+  background-image:
+    radial-gradient(circle at 50% 50%, rgba(184, 80, 58, 0.06), transparent 70%);
+}
+
+.teacher__stamp::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px dashed var(--terracotta-deep);
+  border-radius: 50%;
+  opacity: 0.5;
+}
+
+.teacher__credit {
+  margin-top: 1.2rem;
+  font-size: 1.1rem;
+  color: var(--muted);
+}
+
+/* ============ copy column ============ */
+.teacher__title {
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  margin: 1rem 0 2rem;
+  color: var(--ink);
+}
+
+.teacher__title .script {
+  font-family: var(--hand);
+  font-style: normal;
+  font-weight: 600;
+  color: var(--terracotta);
+}
+
+/* meta grid */
+.teacher__meta {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.4rem 2rem;
+  padding: 1.4rem 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 2rem;
+}
+
+.teacher__meta > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.teacher__meta-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.teacher__meta-value {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--ink);
+}
+
+/* bio quote */
+.teacher__bio {
+  position: relative;
+  padding: 0.5rem 0 0.5rem 2.4rem;
+  margin-bottom: 1.8rem;
+}
+
+.teacher__bio-mark {
+  position: absolute;
+  left: 0;
+  top: -0.25rem;
+  font-family: var(--display);
+  font-size: 4rem;
+  color: var(--terracotta);
+  line-height: 1;
+  font-style: italic;
+}
+
+.teacher__bio p {
+  font-family: var(--display);
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  font-style: italic;
+  font-weight: 300;
+  letter-spacing: -0.005em;
+  font-variation-settings: 'opsz' 80;
+}
+
+/* highlighted teacher quote — modern card */
+.teacher__pullquote {
+  position: relative;
+  margin: 0 0 2rem;
+  padding: clamp(1.8rem, 4vw, 2.6rem) clamp(1.4rem, 4vw, 2.6rem);
+  text-align: center;
+  border-radius: 18px;
+  background:
+    linear-gradient(135deg, var(--edu-tint) 0%, var(--edu-tint-strong) 100%),
+    var(--paper-light);
+  border: 1px solid var(--edu-ring);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.7) inset,
+    0 18px 40px -28px rgba(67, 56, 202, 0.4);
+  overflow: hidden;
+  transition:
+    transform 0.5s var(--ease),
+    box-shadow 0.5s var(--ease),
+    border-color 0.5s var(--ease);
+}
+
+.teacher__pullquote::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(99, 102, 241, 0.12), transparent 55%),
+    radial-gradient(circle at 100% 100%, rgba(168, 85, 247, 0.10), transparent 55%);
+}
+
+.teacher__pullquote:hover {
+  transform: translateY(-3px);
+  border-color: rgba(139, 92, 246, 0.35);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.8) inset,
+    0 26px 50px -28px rgba(67, 56, 202, 0.5);
+}
+
+.teacher__pullquote-mark {
+  display: block;
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 3.4rem;
+  line-height: 0.6;
+  background: linear-gradient(135deg, var(--indigo), var(--violet));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 0.6rem;
+  position: relative;
+}
+
+.teacher__pullquote-text {
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.15rem, 2.4vw, 1.55rem);
+  line-height: 1.5;
+  color: var(--ink);
+  letter-spacing: -0.005em;
+  position: relative;
+  max-width: 36ch;
+  margin: 0 auto;
+}
+
+.teacher__pullquote-caption {
+  margin-top: 1.1rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--violet-deep);
+  font-weight: 600;
+  position: relative;
+}
+
+/* signature */
+.teacher__sign {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.1rem;
+}
+
+.teacher__sign-pre {
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.teacher__sign-name {
+  font-family: var(--hand);
+  font-size: 2.4rem;
+  color: var(--terracotta-deep);
+  line-height: 1;
+  margin-top: 0.3rem;
+  transform: rotate(-3deg);
+  transform-origin: left center;
+}
+
+/* responsive */
+@media (max-width: 880px) {
+  .teacher__inner { grid-template-columns: 1fr; }
+  .teacher__portrait { margin-bottom: 1.5rem; }
+  .teacher__meta { grid-template-columns: 1fr 1fr; gap: 1rem 1.5rem; }
+}
+
+@media (max-width: 480px) {
+  .teacher__meta { grid-template-columns: 1fr; }
+  .teacher__stamp { width: 92px; height: 92px; font-size: 0.78rem; bottom: -16px; right: -16px; }
+  .teacher__bio { padding-left: 1.8rem; }
+  .teacher__bio-mark { font-size: 3rem; }
+}
