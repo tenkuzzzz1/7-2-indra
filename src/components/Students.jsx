@@ -33,6 +33,9 @@ export default function Students() {
             дотроо хүн нэг бүрийнхээ нүүр царайг бид нэг газар цуглуулсан.
             Зөвхөн манайхаас өөр хэн ч уншиж үзэхгүй жижигхэн дэвтэр.
           </p>
+          <p className="students__lede">
+            Мөнгөнтулга болон Энхсондор бол манай ангийн дарга.
+          </p>
         </header>
 
         <div className="students__controls reveal">

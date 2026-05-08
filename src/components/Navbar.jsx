@@ -58,7 +58,7 @@ export default function Navbar() {
           onClick={(e) => handleClick(e, 'home')}
         >
           <img
-            src="/logo.png"
+            src="/logo.webp"
             alt="Indra Cyber School Logo"
             className="nav__brand-logo"
             width="60"
